@@ -1,0 +1,1297 @@
+[
+    {
+        "id": "4299fdfd1fe0c6af",
+        "type": "tab",
+        "label": "EmailAndLoggingFakeData",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "156a243fa68845de",
+        "type": "tab",
+        "label": "Final_Integrated_Project_Before",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "139170ee5ccb11d3",
+        "type": "tab",
+        "label": "Final_Integrated_Project",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b36dfa4d95b23f7d",
+        "type": "ui_tab",
+        "name": "Incident Management",
+        "icon": "dashboard",
+        "order": 1,
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "f161ad69475c9980",
+        "type": "ui_group",
+        "name": "Incident Submission Form",
+        "tab": "b36dfa4d95b23f7d",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "cb8b9e7761ea9b7d",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "756c87a50f129c4e",
+        "type": "global-config",
+        "env": [
+            {
+                "name": "AWS_ACCESS_KEY_ID",
+                "value": "REPLACE_WITH_YOUR_AWS_KEY",
+                "type": "str"
+            },
+            {
+                "name": "AWS_SECRET_ACCESS_KEY",
+                "value": "REPLACE_WITH_YOUR_AWS_SECRET",
+                "type": "str"
+            },
+            {
+                "name": "AWS_REGION",
+                "value": "ap-southeast-2",
+                "type": "str"
+            },
+            {
+                "name": "SMTP2GO_API_KEY",
+                "value": "REPLACE_WITH_YOUR_SMTP_KEY",
+                "type": "str"
+            }
+        ],
+        "modules": {}
+    },
+    {
+        "id": "e8ca874a163278ad",
+        "type": "inject",
+        "z": "4299fdfd1fe0c6af",
+        "name": "Start Test",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 80,
+        "y": 680,
+        "wires": [
+            [
+                "1c1bac37fbb224c7"
+            ]
+        ]
+    },
+    {
+        "id": "1c1bac37fbb224c7",
+        "type": "function",
+        "z": "4299fdfd1fe0c6af",
+        "name": "Create Mock Incident Data",
+        "func": "msg.payload = {\n    incidentTitle: \"Canvas Data Breach\",\n    severity: \"Critical\",\n    riskScore: 95,\n    summary: \"A large-scale data breach has exposed student information.\",\n    recipientEmail: \"punu0009@flinders.edu.au\",\n    timestamp: new Date().toLocaleString()\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 300,
+        "y": 680,
+        "wires": [
+            [
+                "c2a789fde13b36c7",
+                "eb17f8e4ab3be718"
+            ]
+        ]
+    },
+    {
+        "id": "c2a789fde13b36c7",
+        "type": "debug",
+        "z": "4299fdfd1fe0c6af",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 300,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "eb17f8e4ab3be718",
+        "type": "function",
+        "z": "4299fdfd1fe0c6af",
+        "name": "Build HTML Email",
+        "func": "let d = msg.payload;\n\n// Severity color mapping\nconst severityColors = {\n    Critical: \"#d32f2f\",\n    High: \"#f57c00\",\n    Medium: \"#fbc02d\",\n    Low: \"#388e3c\"\n};\n\nconst severityColor = severityColors[d.severity] || \"#1976d2\";\n\n// Convert recommended actions into HTML list\nconst actionsHtml = Array.isArray(d.recommendedActions)\n    ? d.recommendedActions.map(action =>\n        `<li style=\"margin-bottom:8px;\">${action}</li>`\n      ).join(\"\")\n    : \"<li>No recommended actions available</li>\";\n\nmsg.html = `\n<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n</head>\n\n<body style=\"\n    margin:0;\n    padding:20px;\n    background-color:#f4f6f9;\n    font-family:Arial, Helvetica, sans-serif;\n\">\n\n<div style=\"\n    max-width:700px;\n    margin:auto;\n    background:#ffffff;\n    border-radius:10px;\n    overflow:hidden;\n    box-shadow:0 4px 10px rgba(0,0,0,0.1);\n\">\n\n    <!-- Header -->\n    <div style=\"\n        background:#0b3d91;\n        color:#ffffff;\n        padding:25px;\n        text-align:center;\n    \">\n        <h1 style=\"margin:0; font-size:28px;\">\n            Cybersecurity Incident Alert\n        </h1>\n    </div>\n\n    <!-- Content -->\n    <div style=\"padding:30px; color:#333333;\">\n\n        <p style=\"font-size:16px;\">\n            Dear Security Team,\n        </p>\n\n        <p style=\"\n            font-size:15px;\n            line-height:1.6;\n        \">\n            A cybersecurity incident has been detected by the monitoring system.\n            Please review the details below and take the necessary actions.\n        </p>\n\n        <!-- Alert Box -->\n        <div style=\"\n            border-left:6px solid ${severityColor};\n            background:#f9fafc;\n            padding:20px;\n            border-radius:6px;\n            margin-top:20px;\n        \">\n\n            <table style=\"\n                width:100%;\n                border-collapse:collapse;\n                font-size:14px;\n            \">\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        width:180px;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        Incident Title\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        ${d.incidentTitle}\n                    </td>\n                </tr>\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        Severity\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        color:${severityColor};\n                        font-weight:bold;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        ${d.severity}\n                    </td>\n                </tr>\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        Risk Score\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        font-size:18px;\n                        font-weight:bold;\n                        color:#0b3d91;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        ${d.riskScore}/100\n                    </td>\n                </tr>\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        border-bottom:1px solid #e0e0e0;\n                        vertical-align:top;\n                    \">\n                        Summary\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        border-bottom:1px solid #e0e0e0;\n                        line-height:1.6;\n                    \">\n                        ${d.summary}\n                    </td>\n                </tr>\n\n                <!-- NEW: Recommended Actions -->\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        border-bottom:1px solid #e0e0e0;\n                        vertical-align:top;\n                    \">\n                        Recommended Actions\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        border-bottom:1px solid #e0e0e0;\n                        line-height:1.6;\n                    \">\n                        <ul style=\"margin:0; padding-left:20px;\">\n                            ${actionsHtml}\n                        </ul>\n                    </td>\n                </tr>\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                    \">\n                        Detected Time\n                    </td>\n\n                    <td style=\"padding:12px;\">\n                        ${d.timestamp}\n                    </td>\n                </tr>\n\n            </table>\n\n        </div>\n\n        <p style=\"\n            margin-top:25px;\n            font-size:14px;\n            line-height:1.6;\n        \">\n            Please investigate this incident immediately and follow the\n            organization's incident response procedures.\n        </p>\n\n        <p style=\"\n            margin-top:30px;\n            font-size:14px;\n        \">\n            Regards,<br>\n            <strong>Security Operations Center (SOC)</strong>\n        </p>\n\n    </div>\n\n    <!-- Footer -->\n    <div style=\"\n        background:#f1f3f6;\n        text-align:center;\n        padding:15px;\n        font-size:12px;\n        color:#777777;\n    \">\n        This is an automated security notification generated by the monitoring system.\n    </div>\n\n</div>\n\n</body>\n</html>\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 680,
+        "wires": [
+            [
+                "ab9b841fe32022da",
+                "ee6b0b5937eb36bd"
+            ]
+        ]
+    },
+    {
+        "id": "fd5ee352c64985a3",
+        "type": "http request",
+        "z": "4299fdfd1fe0c6af",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.smtp2go.com/v3/email/send",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 590,
+        "y": 960,
+        "wires": [
+            [
+                "4512a06d361b2194"
+            ]
+        ]
+    },
+    {
+        "id": "ab9b841fe32022da",
+        "type": "function",
+        "z": "4299fdfd1fe0c6af",
+        "name": "Prepare SMTP2GO Payload",
+        "func": "\nlet d = msg.payload;\n\n// HTML from previous node\nlet htmlContent = msg.html;\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = JSON.stringify({\n    api_key: \"api-1F9AA318956446E6B896B7FE7FE65AB5\",\n\n    to: [d.recipientEmail],\n\n    sender: \"punu0009@flinders.edu.au\",\n\n    subject: \"Cybersecurity Incident Alert - \" + d.incidentTitle,\n\n    html_body: htmlContent\n});\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 820,
+        "wires": [
+            [
+                "fd5ee352c64985a3"
+            ]
+        ]
+    },
+    {
+        "id": "4512a06d361b2194",
+        "type": "debug",
+        "z": "4299fdfd1fe0c6af",
+        "name": "SMTP2GO check",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 610,
+        "y": 1120,
+        "wires": []
+    },
+    {
+        "id": "8ec770fa6fe2d384",
+        "type": "debug",
+        "z": "4299fdfd1fe0c6af",
+        "name": "Dynamodb Check",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 970,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "ee6b0b5937eb36bd",
+        "type": "function",
+        "z": "4299fdfd1fe0c6af",
+        "name": "Save to DynamoDB",
+        "func": "const AWS = global.get('AWS');\n\nAWS.config.update({\n    accessKeyId: env.get(\"AWS_ACCESS_KEY_ID\"),\n    secretAccessKey: env.get(\"AWS_SECRET_ACCESS_KEY\"),\n   // sessionToken: env.get(\"AWS_SESSION_TOKEN\"),\n    region: env.get(\"AWS_REGION\")\n});\n\n\nconst dynamodb = new AWS.DynamoDB.DocumentClient();\nlet d = msg.payload;\n\nconst params = {\n    TableName: \"Incidents\",\n\n    Item: {\n        incidentId: Date.now().toString(),\n        attackCategory: d.threatCategory(),\n        incidentTitle: d.incidentTitle,\n        severity: d.severity,\n        riskScore: d.riskScore,\n        summary: d.summary,\n        timestamp: d.timestamp,\n\n        affectedSystem: d.affectedSystem,\n        riskLevel: d.riskLevel,\n\n        recipientEmail: d.recipientEmail,\n        recommendedActions: d.recommendedActions\n    }\n};\n\ndynamodb.put(params, function(err, data) {\n\n    if (err) {\n\n        node.error(\"DynamoDB Error: \" + JSON.stringify(err));\n\n    } else {\n\n        node.warn(\"Incident saved to DynamoDB\");\n\n    }\n\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 950,
+        "y": 680,
+        "wires": [
+            [
+                "8ec770fa6fe2d384"
+            ]
+        ]
+    },
+    {
+        "id": "848c3c0ddd8d84da",
+        "type": "ui_form",
+        "z": "156a243fa68845de",
+        "name": "Incident Submission Form",
+        "label": "",
+        "group": "f161ad69475c9980",
+        "order": 0,
+        "width": "4",
+        "height": "4",
+        "options": [
+            {
+                "label": "Incident Title",
+                "value": "incidentTitle",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Incident Description",
+                "value": "incidentDescription",
+                "type": "multiline",
+                "required": true,
+                "rows": 3
+            },
+            {
+                "label": "Severity",
+                "value": "severity",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Affected System",
+                "value": "affectedSystem",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Asset Criticality",
+                "value": "assetCriticality",
+                "type": "number",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Recipient Email",
+                "value": "recipientEmail",
+                "type": "email",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "incidentTitle": "",
+            "incidentDescription": "",
+            "severity": "",
+            "affectedSystem": "",
+            "assetCriticality": "",
+            "recipientEmail": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "cancel",
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "x": 170,
+        "y": 200,
+        "wires": [
+            [
+                "ee8c0be8d54fd2b7"
+            ]
+        ]
+    },
+    {
+        "id": "ee8c0be8d54fd2b7",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "Input Validation",
+        "func": "let incident = msg.payload || {};\n\nlet requiredFields = [\n    \"incidentTitle\",\n    \"incidentDescription\",\n    \"severity\",\n    \"affectedSystem\",\n    \"assetCriticality\",\n    \"recipientEmail\"\n];\n\nlet missingFields = [];\n\nfor (let field of requiredFields) {\n    if (!incident[field] || incident[field].toString().trim() === \"\") {\n        missingFields.push(field);\n    }\n}\n\nlet allowedSeverity = [\"Low\", \"Medium\", \"High\", \"Critical\"];\n\nif (!allowedSeverity.includes(incident.severity)) {\n    msg.payload = {\n        status: \"Rejected\",\n        reason: \"Invalid severity level\",\n        allowedValues: allowedSeverity\n    };\n    return msg;\n}\n\nif (missingFields.length > 0) {\n    msg.payload = {\n        status: \"Rejected\",\n        reason: \"Missing required fields\",\n        missingFields: missingFields\n    };\n    return msg;\n}\n\nincident.validationStatus = \"Valid Incident\";\n\nmsg.payload = incident;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 200,
+        "y": 380,
+        "wires": [
+            [
+                "ad73f8e6686603f6"
+            ]
+        ]
+    },
+    {
+        "id": "ad73f8e6686603f6",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "Threat Classification",
+        "func": "let incident = msg.payload || {};\n\nlet description = (incident.incidentDescription || \"\").toString().toLowerCase();\nlet title = (incident.incidentTitle || \"\").toString().toLowerCase();\nlet combinedText = title + \" \" + description;\n\nif (\n    combinedText.includes(\"login\") ||\n    combinedText.includes(\"credential\") ||\n    combinedText.includes(\"password\") ||\n    combinedText.includes(\"reset\") ||\n    combinedText.includes(\"link\")\n) {\n    incident.threatCategory = \"Phishing\";\n}\nelse if (\n    combinedText.includes(\"encrypted\") ||\n    combinedText.includes(\"bitcoin\") ||\n    combinedText.includes(\"ransom\")\n) {\n    incident.threatCategory = \"Ransomware\";\n}\nelse if (\n    combinedText.includes(\"virus\") ||\n    combinedText.includes(\"malware\")\n) {\n    incident.threatCategory = \"Malware\";\n}\nelse if (\n    combinedText.includes(\"ddos\") ||\n    combinedText.includes(\"traffic overload\")\n) {\n    incident.threatCategory = \"DDoS\";\n}\nelse if (\n    combinedText.includes(\"data leak\") ||\n    combinedText.includes(\"breach\") ||\n    combinedText.includes(\"unauthorized access\")\n) {\n    incident.threatCategory = \"Data Breach\";\n}\nelse {\n    incident.threatCategory = \"General Security Threat\";\n}\n\nmsg.payload = incident;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 220,
+        "y": 460,
+        "wires": [
+            [
+                "9bc0a28b4abfaf43"
+            ]
+        ]
+    },
+    {
+        "id": "9bc0a28b4abfaf43",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "Severity Risk Scoring",
+        "func": "\nlet incident = msg.payload || {};\n\nlet baseScore = 0;\n\nif (incident.severity === \"Critical\") {\n    baseScore = 90;\n}\nelse if (incident.severity === \"High\") {\n    baseScore = 70;\n}\nelse if (incident.severity === \"Medium\") {\n    baseScore = 45;\n}\nelse {\n    baseScore = 20;\n}\n\nif (incident.threatCategory === \"Phishing\") {\n    baseScore += 10;\n}\nelse if (incident.threatCategory === \"Ransomware\") {\n    baseScore += 20;\n}\nelse if (incident.threatCategory === \"Malware\") {\n    baseScore += 15;\n}\nelse if (incident.threatCategory === \"Data Breach\") {\n    baseScore += 5;\n}\n\nif (baseScore > 100) {\n    baseScore = 100;\n}\n\nincident.riskScore = baseScore;\n\nif (baseScore >= 90) {\n    incident.riskLevel = \"Critical\";\n}\nelse if (baseScore >= 70) {\n    incident.riskLevel = \"High\";\n}\nelse if (baseScore >= 40) {\n    incident.riskLevel = \"Medium\";\n}\nelse {\n    incident.riskLevel = \"Low\";\n}\n\nmsg.payload = incident;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 200,
+        "wires": [
+            [
+                "0fcd51dc6b48550f"
+            ]
+        ]
+    },
+    {
+        "id": "0fcd51dc6b48550f",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "Recipient Decision",
+        "func": "let incident = msg.payload;\n\nif (incident.riskLevel === \"Critical\") {\n    incident.recipients = [\n        \"SOC Team\",\n        \"IT Manager\",\n        \"Executive Management\",\n        \"Compliance Team\"\n    ];\n\n    incident.priority = \"Immediate\";\n}\nelse if (incident.riskLevel === \"High\") {\n\n    incident.recipients = [\n        \"SOC Team\",\n        \"IT Manager\"\n    ];\n\n    incident.priority = \"Urgent\";\n}\nelse if (incident.riskLevel === \"Medium\") {\n\n    incident.recipients = [\n        \"SOC Team\"\n    ];\n\n    incident.priority = \"Normal\";\n}\nelse {\n\n    incident.recipients = [\n        \"IT Support\"\n    ];\n\n    incident.priority = \"Low\";\n}\n\nincident.processedBy = \"Node-RED Risk Engine\";\nincident.processedTime = new Date().toISOString();\n\nmsg.payload = incident;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 320,
+        "wires": [
+            [
+                "646290a156e30260"
+            ]
+        ]
+    },
+    {
+        "id": "646290a156e30260",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "Save & Extract IP",
+        "func": "// Save full incident\nmsg.incident = msg.payload;\n// Extract IP address\nlet ip = \"\";\nconst desc = msg.incident.incidentDescription || \"\";\nconst match = desc.match(/(\\d{1,3}\\.){3}\\d{1,3}/);\nif (match) {\n    ip = match[0];\n}\nmsg.ip = ip;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 490,
+        "y": 440,
+        "wires": [
+            [
+                "2ee49fe4f4bee136"
+            ]
+        ]
+    },
+    {
+        "id": "2ee49fe4f4bee136",
+        "type": "http request",
+        "z": "156a243fa68845de",
+        "name": "Check IP on VirusTotal",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://www.virustotal.com/api/v3/ip_addresses/{{{ip}}}",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "x-apikey",
+                "valueType": "other",
+                "valueValue": "4171a3d3b3b6d28185c2d5a48f57e6b3c70bb3c6b72d1285e823270695cba043"
+            }
+        ],
+        "x": 740,
+        "y": 140,
+        "wires": [
+            [
+                "b8a8813081e0fcd7"
+            ]
+        ]
+    },
+    {
+        "id": "b8a8813081e0fcd7",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "Build Watson Prompt",
+        "func": "msg.prompt = `\nAnalyze this cybersecurity incident.\n\nThreat Type: ${msg.payload.type}\n\nRisk Score: ${msg.payload.riskScore}\n\nSource IP: ${msg.payload.ip}\n\nProvide:\n1. Executive summary\n2. Recommended actions\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 220,
+        "wires": [
+            [
+                "37cc7652a5033172"
+            ]
+        ]
+    },
+    {
+        "id": "d0bb25fd964686e3",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "Call watsonx.ai",
+        "func": "msg.headers = {\n    \"Authorization\": \"Bearer \" + msg.access_token,\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    input: msg.prompt,\n    parameters: {\n        max_new_tokens: 200\n    },\n    model_id: \"ibm/granite-13b-chat-v2\",\n    project_id: \"YOUR_PROJECT_ID\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 500,
+        "wires": [
+            [
+                "9227fce989506137"
+            ]
+        ]
+    },
+    {
+        "id": "9227fce989506137",
+        "type": "http request",
+        "z": "156a243fa68845de",
+        "name": "Send to watsonx.ai",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://us-south.ml.cloud.ibm.com/ml/v1/text/generation?version=2023-05-29",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 750,
+        "y": 560,
+        "wires": [
+            [
+                "c5fc8014d41b71a1",
+                "26f3432bbbd27458"
+            ]
+        ]
+    },
+    {
+        "id": "c5fc8014d41b71a1",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "Parse AI Output",
+        "func": "const ai = msg.payload;\n\nif (\n    ai &&\n    ai.results &&\n    ai.results.length > 0\n) {\n\n    msg.payload = ai.results[0].generated_text;\n\n} else {\n\n    msg.payload = \"No AI response received\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "90ad51e777c0bd18",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "d": true,
+        "name": "Build IAM Body",
+        "func": "msg.payload =\n\"grant_type=urn:ibm:params:oauth:grant-type:apikey&apikey=3zV-LMloiq4EwlymP2PRyLp_WCwLMHORbCUOtEwlIsZb\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "37cc7652a5033172",
+        "type": "http request",
+        "z": "156a243fa68845de",
+        "name": "Get IAM Token",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "query",
+        "url": "https://iam.cloud.ibm.com/identity/token",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "Content-Type",
+                "keyValue": "",
+                "valueType": "other",
+                "valueValue": "application/x-www-form-urlencoded"
+            }
+        ],
+        "x": 740,
+        "y": 280,
+        "wires": [
+            [
+                "5f46772d5197f2d2"
+            ]
+        ]
+    },
+    {
+        "id": "5f46772d5197f2d2",
+        "type": "change",
+        "z": "156a243fa68845de",
+        "name": "Playload",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "{\"grant_type\":\"urn:ibm:params:oauth:grant-type:apikey\",\"apikey\":\"ApiKey-2ea668d3-80e2-450e-aa94-152a1386aa54\"}",
+                "tot": "json"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 720,
+        "y": 340,
+        "wires": [
+            [
+                "3aec2e842b6f33f6"
+            ]
+        ]
+    },
+    {
+        "id": "3aec2e842b6f33f6",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "converter",
+        "func": "msg.payload = new URLSearchParams(msg.payload).toString();\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 400,
+        "wires": [
+            [
+                "15fbbd653acf1783"
+            ]
+        ]
+    },
+    {
+        "id": "15fbbd653acf1783",
+        "type": "function",
+        "z": "156a243fa68845de",
+        "name": "Access Token",
+        "func": "msg.headers = {\n    \"Authorization\": \"Bearer \" + msg.access_token,\n    \"Content-Type\": \"application/json\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 460,
+        "wires": [
+            [
+                "d0bb25fd964686e3"
+            ]
+        ]
+    },
+    {
+        "id": "26f3432bbbd27458",
+        "type": "debug",
+        "z": "156a243fa68845de",
+        "name": "output 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 940,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "92f9cf1e8e0a11cb",
+        "type": "ui_form",
+        "z": "139170ee5ccb11d3",
+        "name": "Incident Submission Form",
+        "label": "",
+        "group": "f161ad69475c9980",
+        "order": 0,
+        "width": "4",
+        "height": "4",
+        "options": [
+            {
+                "label": "Incident Title",
+                "value": "incidentTitle",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Incident Description",
+                "value": "incidentDescription",
+                "type": "multiline",
+                "required": true,
+                "rows": 3
+            },
+            {
+                "label": "Severity",
+                "value": "severity",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Affected System",
+                "value": "affectedSystem",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Asset Criticality",
+                "value": "assetCriticality",
+                "type": "number",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Recipient Email",
+                "value": "recipientEmail",
+                "type": "email",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "incidentTitle": "",
+            "incidentDescription": "",
+            "severity": "",
+            "affectedSystem": "",
+            "assetCriticality": "",
+            "recipientEmail": ""
+        },
+        "payload": "",
+        "submit": "submit",
+        "cancel": "cancel",
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "x": 270,
+        "y": 260,
+        "wires": [
+            [
+                "dab31a0bb4b03ff1",
+                "efe6dd045c563f4f"
+            ]
+        ]
+    },
+    {
+        "id": "dab31a0bb4b03ff1",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Input Validation",
+        "func": "let incident = msg.payload || {};\n\nlet requiredFields = [\n    \"incidentTitle\",\n    \"incidentDescription\",\n    \"severity\",\n    \"affectedSystem\",\n    \"assetCriticality\",\n    \"recipientEmail\"\n];\n\nlet missingFields = [];\n\nfor (let field of requiredFields) {\n    if (!incident[field] || incident[field].toString().trim() === \"\") {\n        missingFields.push(field);\n    }\n}\n\nlet allowedSeverity = [\"Low\", \"Medium\", \"High\", \"Critical\"];\n\nif (!allowedSeverity.includes(incident.severity)) {\n    msg.payload = {\n        status: \"Rejected\",\n        reason: \"Invalid severity level\",\n        allowedValues: allowedSeverity\n    };\n    return msg;\n}\n\nif (missingFields.length > 0) {\n    msg.payload = {\n        status: \"Rejected\",\n        reason: \"Missing required fields\",\n        missingFields: missingFields\n    };\n    return msg;\n}\n\nincident.validationStatus = \"Valid Incident\";\n\nmsg.payload = incident;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 400,
+        "wires": [
+            [
+                "33ae4bb63572b53d"
+            ]
+        ]
+    },
+    {
+        "id": "33ae4bb63572b53d",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Threat Classification",
+        "func": "let incident = msg.payload || {};\n\nlet description = (incident.incidentDescription || \"\").toString().toLowerCase();\nlet title = (incident.incidentTitle || \"\").toString().toLowerCase();\nlet combinedText = title + \" \" + description;\n\nif (\n    combinedText.includes(\"login\") ||\n    combinedText.includes(\"credential\") ||\n    combinedText.includes(\"password\") ||\n    combinedText.includes(\"reset\") ||\n    combinedText.includes(\"link\")\n) {\n    incident.threatCategory = \"Phishing\";\n}\nelse if (\n    combinedText.includes(\"encrypted\") ||\n    combinedText.includes(\"bitcoin\") ||\n    combinedText.includes(\"ransom\")\n) {\n    incident.threatCategory = \"Ransomware\";\n}\nelse if (\n    combinedText.includes(\"virus\") ||\n    combinedText.includes(\"malware\")\n) {\n    incident.threatCategory = \"Malware\";\n}\nelse if (\n    combinedText.includes(\"ddos\") ||\n    combinedText.includes(\"traffic overload\")\n) {\n    incident.threatCategory = \"DDoS\";\n}\nelse if (\n    combinedText.includes(\"data leak\") ||\n    combinedText.includes(\"breach\") ||\n    combinedText.includes(\"unauthorized access\")\n) {\n    incident.threatCategory = \"Data Breach\";\n}\nelse {\n    incident.threatCategory = \"General Security Threat\";\n}\n\nmsg.payload = incident;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 540,
+        "wires": [
+            [
+                "1c94502156e13e8a"
+            ]
+        ]
+    },
+    {
+        "id": "1c94502156e13e8a",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Severity Risk Scoring",
+        "func": "\nlet incident = msg.payload || {};\n\nlet baseScore = 0;\n\nif (incident.severity === \"Critical\") {\n    baseScore = 90;\n}\nelse if (incident.severity === \"High\") {\n    baseScore = 70;\n}\nelse if (incident.severity === \"Medium\") {\n    baseScore = 45;\n}\nelse {\n    baseScore = 20;\n}\n\nif (incident.threatCategory === \"Phishing\") {\n    baseScore += 10;\n}\nelse if (incident.threatCategory === \"Ransomware\") {\n    baseScore += 20;\n}\nelse if (incident.threatCategory === \"Malware\") {\n    baseScore += 15;\n}\nelse if (incident.threatCategory === \"Data Breach\") {\n    baseScore += 5;\n}\n\nif (baseScore > 100) {\n    baseScore = 100;\n}\n\nincident.riskScore = baseScore;\n\nif (baseScore >= 90) {\n    incident.riskLevel = \"Critical\";\n}\nelse if (baseScore >= 70) {\n    incident.riskLevel = \"High\";\n}\nelse if (baseScore >= 40) {\n    incident.riskLevel = \"Medium\";\n}\nelse {\n    incident.riskLevel = \"Low\";\n}\n\nmsg.payload = incident;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 680,
+        "wires": [
+            [
+                "fd55d305251fac5c"
+            ]
+        ]
+    },
+    {
+        "id": "fd55d305251fac5c",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Recipient Decision",
+        "func": "let incident = msg.payload;\n\nif (incident.riskLevel === \"Critical\") {\n    incident.recipients = [\n        \"SOC Team\",\n        \"IT Manager\",\n        \"Executive Management\",\n        \"Compliance Team\"\n    ];\n\n    incident.priority = \"Immediate\";\n}\nelse if (incident.riskLevel === \"High\") {\n\n    incident.recipients = [\n        \"SOC Team\",\n        \"IT Manager\"\n    ];\n\n    incident.priority = \"Urgent\";\n}\nelse if (incident.riskLevel === \"Medium\") {\n\n    incident.recipients = [\n        \"SOC Team\"\n    ];\n\n    incident.priority = \"Normal\";\n}\nelse {\n\n    incident.recipients = [\n        \"IT Support\"\n    ];\n\n    incident.priority = \"Low\";\n}\n\nincident.processedBy = \"Node-RED Risk Engine\";\nincident.timestamp = new Date().toISOString();\n\nmsg.payload = incident;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 820,
+        "wires": [
+            [
+                "ca9fb0728495ef68",
+                "4d4c7b76b22969e3"
+            ]
+        ]
+    },
+    {
+        "id": "ca9fb0728495ef68",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Save & Extract IP",
+        "func": "msg.incident = msg.payload;\n\n// Extract the first IPv4 address from the description\nlet ip = \"\";\nconst desc = msg.incident.incidentDescription || \"\";\nconst match = desc.match(/(\\d{1,3}\\.){3}\\d{1,3}/);\nif (match) {\n    ip = match[0];\n}\nmsg.ip = ip;\n\n// If no IP found, we can still continue (just skip VirusTotal later)\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 960,
+        "wires": [
+            [
+                "c2f36456f4eb02dc"
+            ]
+        ]
+    },
+    {
+        "id": "c2f36456f4eb02dc",
+        "type": "http request",
+        "z": "139170ee5ccb11d3",
+        "name": "Check IP on VirusTotal",
+        "method": "GET",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://www.virustotal.com/api/v3/ip_addresses/{{{ip}}}",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "x-apikey",
+                "valueType": "other",
+                "valueValue": "4171a3d3b3b6d28185c2d5a48f57e6b3c70bb3c6b72d1285e823270695cba043"
+            }
+        ],
+        "x": 740,
+        "y": 960,
+        "wires": [
+            [
+                "c0701b3c79726779"
+            ]
+        ]
+    },
+    {
+        "id": "c0701b3c79726779",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Build Watson Prompt",
+        "func": "// @ts-nocheck\n\nconst incident = msg.incident;\nconst vtResult = msg.payload;\n\n// Build structured AI prompt\nlet prompt = `\nYou are a senior cybersecurity analyst.\n\nAnalyze the following security incident and provide:\n\n1. A concise executive summary\n2. Recommended remediation actions\n\nIMPORTANT:\n- Return ONLY valid JSON\n- Do NOT use markdown\n- Do NOT include explanations outside JSON\n- recommendedActions must be an array of strings\n\nINCIDENT DETAILS:\nTitle: ${incident.incidentTitle}\nCategory: ${incident.threatCategory}\nSeverity: ${incident.severity}\nRisk Score: ${incident.riskScore}/100\nAffected System: ${incident.affectedSystem}\nDescription: ${incident.incidentDescription}\n`;\n\n// Add VirusTotal intelligence if available\nif (vtResult && vtResult.data && vtResult.data.attributes) {\n\n    const vt = vtResult.data.attributes;\n\n    prompt += `\nTHREAT INTELLIGENCE:\nIP Address: ${msg.ip}\nReputation Score: ${vt.reputation ?? \"N/A\"}\nMalicious Votes: ${vt.total_votes?.malicious ?? \"N/A\"}\nHarmless Votes: ${vt.total_votes?.harmless ?? \"N/A\"}\nLast Analysis Stats: ${JSON.stringify(vt.last_analysis_stats)}\n`;\n\n} else {\n\n    prompt += `\nNo additional threat intelligence available.\n`;\n}\n\n// REQUIRED OUTPUT FORMAT\nprompt += `\n\nReturn this exact JSON structure:\n\n{\n  \"summary\": \"Brief incident summary\",\n  \"recommendedActions\": [\n    \"Action 1\",\n    \"Action 2\",\n    \"Action 3\"\n  ]\n}\n`;\n\nmsg.watsonPrompt = prompt;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 740,
+        "y": 820,
+        "wires": [
+            [
+                "894a2ef1b979cad7"
+            ]
+        ]
+    },
+    {
+        "id": "894a2ef1b979cad7",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Build IAM Body",
+        "func": "msg.payload =\n\"grant_type=urn:ibm:params:oauth:grant-type:apikey&apikey=tqf09DANa8Nyl6aXC206xcymWIUYX6POuD2Nbeb05JVb\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 680,
+        "wires": [
+            [
+                "bec73864d93df2ab"
+            ]
+        ]
+    },
+    {
+        "id": "bec73864d93df2ab",
+        "type": "http request",
+        "z": "139170ee5ccb11d3",
+        "name": "Get IAM Token",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://iam.cloud.ibm.com/identity/token",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "Content-Type",
+                "keyValue": "",
+                "valueType": "other",
+                "valueValue": "application/x-www-form-urlencoded"
+            }
+        ],
+        "x": 720,
+        "y": 520,
+        "wires": [
+            [
+                "fa3569c7c0b3c714"
+            ]
+        ]
+    },
+    {
+        "id": "0d12d6a5e71fe4ed",
+        "type": "debug",
+        "z": "139170ee5ccb11d3",
+        "name": "AI output check",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1060,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "6f29b4be34b70674",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Parse AI Output",
+        "func": "const ai = msg.payload;\n\nif (!ai || !ai.results || ai.results.length === 0) {\n\n    node.error(\"No AI response received\");\n\n    msg.payload = {\n        error: true,\n        details: ai\n    };\n\n    return msg;\n}\n\nlet text = ai.results[0].generated_text || \"\";\n\nlet summary = \"\";\nlet actions = [];\n\ntry {\n\n    // Remove markdown code fences\n    let cleaned = text.replace(/```json|```/g, \"\").trim();\n\n    // Extract JSON object from response\n    const match = cleaned.match(/\\{[\\s\\S]*\\}/);\n\n    if (!match) {\n        throw new Error(\"No JSON found\");\n    }\n\n    const parsed = JSON.parse(match[0]);\n\n    summary = parsed.summary || \"No summary\";\n\n    actions = Array.isArray(parsed.recommendedActions)\n        ? parsed.recommendedActions\n        : [\"No recommended actions provided\"];\n\n} catch (e) {\n\n    node.warn(\"JSON parse failed: \" + e.message);\n\n    summary = text;\n\n    // Fallback extraction\n    const lines = text.split(\"\\n\");\n\n    actions = lines\n        .filter(line =>\n            line.includes(\"-\") ||\n            line.match(/^\\d+\\./)\n        )\n        .map(line => line.replace(/^[-\\d.\\s]+/, \"\").trim());\n\n    if (actions.length === 0) {\n        actions = [\"AI returned non-JSON response\"];\n    }\n}\n\n\nmsg.payload = {\n    ...msg.incident,\n\n    summary,\n    recommendedActions: actions,\n\n   // timestamp: msg.incident.processedTime || new Date().toISOString()\n    timestamp: msg.incident.timestamp\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 100,
+        "wires": [
+            [
+                "0d12d6a5e71fe4ed",
+                "b60710bb9a943da2"
+            ]
+        ]
+    },
+    {
+        "id": "95837454012f7b4c",
+        "type": "http request",
+        "z": "139170ee5ccb11d3",
+        "name": "Send to watsonx.ai",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 730,
+        "y": 240,
+        "wires": [
+            [
+                "6f29b4be34b70674"
+            ]
+        ]
+    },
+    {
+        "id": "fa3569c7c0b3c714",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Call watsonx.ai",
+        "func": "const token = msg.payload.access_token;\n\nmsg.url = \"https://us-south.ml.cloud.ibm.com/ml/v1/text/generation?version=2023-05-29\";\n\nmsg.headers = {\n    \"Authorization\": \"Bearer \" + token,\n    \"Content-Type\": \"application/json\",\n    \"Accept\": \"application/json\"\n};\n\nmsg.payload = {\n    input: msg.watsonPrompt,\n\n    parameters: {\n        decoding_method: \"greedy\",\n        max_new_tokens: 300,\n        temperature: 0.3\n    },\n\n    model_id: \"ibm/granite-3-8b-instruct\",\n\n    project_id: \"28be1560-ed46-49df-838a-845e7cbfd756\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 380,
+        "wires": [
+            [
+                "95837454012f7b4c"
+            ]
+        ]
+    },
+    {
+        "id": "efe6dd045c563f4f",
+        "type": "debug",
+        "z": "139170ee5ccb11d3",
+        "name": "UI debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "4d4c7b76b22969e3",
+        "type": "debug",
+        "z": "139170ee5ccb11d3",
+        "name": "Rule-based Classification Check",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 490,
+        "y": 900,
+        "wires": []
+    },
+    {
+        "id": "b60710bb9a943da2",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Build HTML Email",
+        "func": "let d = msg.payload;\n\n// Severity color mapping\nconst severityColors = {\n    Critical: \"#d32f2f\",\n    High: \"#f57c00\",\n    Medium: \"#fbc02d\",\n    Low: \"#388e3c\"\n};\n\nconst severityColor = severityColors[d.severity] || \"#1976d2\";\n\n// Convert recommended actions into HTML list\nconst actionsHtml = Array.isArray(d.recommendedActions)\n    ? d.recommendedActions.map(action =>\n        `<li style=\"margin-bottom:8px;\">${action}</li>`\n      ).join(\"\")\n    : \"<li>No recommended actions available</li>\";\n\nmsg.html = `\n<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n</head>\n\n<body style=\"\n    margin:0;\n    padding:20px;\n    background-color:#f4f6f9;\n    font-family:Arial, Helvetica, sans-serif;\n\">\n\n<div style=\"\n    max-width:700px;\n    margin:auto;\n    background:#ffffff;\n    border-radius:10px;\n    overflow:hidden;\n    box-shadow:0 4px 10px rgba(0,0,0,0.1);\n\">\n\n    <!-- Header -->\n    <div style=\"\n        background:#0b3d91;\n        color:#ffffff;\n        padding:25px;\n        text-align:center;\n    \">\n        <h1 style=\"margin:0; font-size:28px;\">\n            Cybersecurity Incident Alert\n        </h1>\n    </div>\n\n    <!-- Content -->\n    <div style=\"padding:30px; color:#333333;\">\n\n        <p style=\"font-size:16px;\">\n            Dear Security Team,\n        </p>\n\n        <p style=\"\n            font-size:15px;\n            line-height:1.6;\n        \">\n            A cybersecurity incident has been detected by the monitoring system.\n            Please review the details below and take the necessary actions.\n        </p>\n\n        <!-- Alert Box -->\n        <div style=\"\n            border-left:6px solid ${severityColor};\n            background:#f9fafc;\n            padding:20px;\n            border-radius:6px;\n            margin-top:20px;\n        \">\n\n            <table style=\"\n                width:100%;\n                border-collapse:collapse;\n                font-size:14px;\n            \">\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        width:180px;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        Incident Title\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        ${d.incidentTitle}\n                    </td>\n                </tr>\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        Severity\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        color:${severityColor};\n                        font-weight:bold;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        ${d.severity}\n                    </td>\n                </tr>\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        Risk Score\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        font-size:18px;\n                        font-weight:bold;\n                        color:#0b3d91;\n                        border-bottom:1px solid #e0e0e0;\n                    \">\n                        ${d.riskScore}/100\n                    </td>\n                </tr>\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        border-bottom:1px solid #e0e0e0;\n                        vertical-align:top;\n                    \">\n                        Summary\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        border-bottom:1px solid #e0e0e0;\n                        line-height:1.6;\n                    \">\n                        ${d.summary}\n                    </td>\n                </tr>\n\n                <!-- NEW: Recommended Actions -->\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                        border-bottom:1px solid #e0e0e0;\n                        vertical-align:top;\n                    \">\n                        Recommended Actions\n                    </td>\n\n                    <td style=\"\n                        padding:12px;\n                        border-bottom:1px solid #e0e0e0;\n                        line-height:1.6;\n                    \">\n                        <ul style=\"margin:0; padding-left:20px;\">\n                            ${actionsHtml}\n                        </ul>\n                    </td>\n                </tr>\n\n                <tr>\n                    <td style=\"\n                        padding:12px;\n                        font-weight:bold;\n                        color:#555;\n                    \">\n                        Detected Time\n                    </td>\n\n                    <td style=\"padding:12px;\">\n                        ${d.timestamp}\n                    </td>\n                </tr>\n\n            </table>\n\n        </div>\n\n        <p style=\"\n            margin-top:25px;\n            font-size:14px;\n            line-height:1.6;\n        \">\n            Please investigate this incident immediately and follow the\n            organization's incident response procedures.\n        </p>\n\n        <p style=\"\n            margin-top:30px;\n            font-size:14px;\n        \">\n            Regards,<br>\n            <strong>Security Operations Center (SOC)</strong>\n        </p>\n\n    </div>\n\n    <!-- Footer -->\n    <div style=\"\n        background:#f1f3f6;\n        text-align:center;\n        padding:15px;\n        font-size:12px;\n        color:#777777;\n    \">\n        This is an automated security notification generated by the monitoring system.\n    </div>\n\n</div>\n\n</body>\n</html>\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1050,
+        "y": 240,
+        "wires": [
+            [
+                "2ab125342ddb5a15",
+                "31d3717d7c67313a"
+            ]
+        ]
+    },
+    {
+        "id": "96a614f596a389c8",
+        "type": "http request",
+        "z": "139170ee5ccb11d3",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://api.smtp2go.com/v3/email/send",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1030,
+        "y": 520,
+        "wires": [
+            [
+                "58cfc0d638c5c011"
+            ]
+        ]
+    },
+    {
+        "id": "2ab125342ddb5a15",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Prepare SMTP2GO Payload",
+        "func": "\nlet d = msg.payload;\n\n// HTML from previous node\nlet htmlContent = msg.html;\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = JSON.stringify({\n    //sessionToken: env.get(\"AWS_SESSION_TOKEN\"),\n    api_key: env.get(\"SMTP2GO_API_KEY\"),\n\n    to: [d.recipientEmail],\n\n    sender: \"punu0009@flinders.edu.au\",\n\n    subject: \"Cybersecurity Incident Alert - \" + d.incidentTitle,\n\n    html_body: htmlContent\n});\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1080,
+        "y": 380,
+        "wires": [
+            [
+                "96a614f596a389c8"
+            ]
+        ]
+    },
+    {
+        "id": "58cfc0d638c5c011",
+        "type": "debug",
+        "z": "139170ee5ccb11d3",
+        "name": "SMTP2GO Email check",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1070,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "29f1ada0f04f4303",
+        "type": "debug",
+        "z": "139170ee5ccb11d3",
+        "name": "Dynamodb Check",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1410,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "31d3717d7c67313a",
+        "type": "function",
+        "z": "139170ee5ccb11d3",
+        "name": "Save to DynamoDB",
+        "func": "const AWS = global.get('AWS');\n\nAWS.config.update({\n    accessKeyId: env.get(\"AWS_ACCESS_KEY_ID\"),\n    secretAccessKey: env.get(\"AWS_SECRET_ACCESS_KEY\"),\n    //sessionToken: env.get(\"AWS_SESSION_TOKEN\"),\n    region: env.get(\"AWS_REGION\")\n});\n\n\nconst dynamodb = new AWS.DynamoDB.DocumentClient();\nlet d = msg.payload;\n\nconst params = {\n    TableName: \"Incidents\",\n\n    Item: {\n        incidentId: Date.now().toString(),\n\n        incidentTitle: d.incidentTitle,\n        incidentCategory: d.threatCategory,\n        severity: d.severity,\n        riskScore: d.riskScore,\n        summary: d.summary,\n        timestamp: d.timestamp,\n        affectedSystem: d.affectedSystem,\n        riskLevel: d.riskLevel,\n\n        recipientEmail: d.recipientEmail,\n        recommendedActions: d.recommendedActions\n    }\n};\n\ndynamodb.put(params, function(err, data) {\n\n    if (err) {\n\n        node.error(\"DynamoDB Error: \" + JSON.stringify(err));\n\n    } else {\n\n        node.warn(\"Incident saved to DynamoDB\");\n\n    }\n\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1390,
+        "y": 240,
+        "wires": [
+            [
+                "29f1ada0f04f4303"
+            ]
+        ]
+    }
+]

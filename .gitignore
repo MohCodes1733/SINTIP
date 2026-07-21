@@ -1,0 +1,9 @@
+# Block all credential files and backups
+*_cred.json
+*_cred.json.backup
+.config.*
+*.backup
+
+# Block environment files and node modules
+.env
+node_modules/
